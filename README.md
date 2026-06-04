@@ -17,36 +17,55 @@ A proxy server that enables **Claude Code** to work with OpenAI-compatible API p
 
 ## Quick Start
 
-### 1. Install Dependencies
+You can run the proxy either via Docker (recommended) or locally using Python.
 
-```bash
-# Using UV (recommended)
-uv sync
+### Option 1: Running with Docker (Recommended)
 
-# Or using pip
-pip install -r requirements.txt
-```
+1. **Configure environment variables**:
+   Create a `.env` file from the template and add your `OPENAI_API_KEY`:
+   ```bash
+   cp .env.example .env
+   # Edit .env and set your OPENAI_API_KEY
+   ```
 
-### 2. Configure
+2. **Start the proxy using Docker Compose**:
+   ```bash
+   docker compose up -d --build
+   ```
 
-```bash
-cp .env.example .env
-# Edit .env and add your API configuration
-# Note: Environment variables are automatically loaded from .env file
-```
+3. **Verify it's running**:
+   ```bash
+   docker compose logs -f
+   ```
+   The proxy will be accessible at `http://localhost:8082`.
 
-### 3. Start Server
+---
 
-```bash
-# Direct run
-python start_proxy.py
+### Option 2: Running Locally
 
-# Or with UV
-uv run claude-code-proxy
+1. **Install Dependencies**:
+   ```bash
+   # Using UV (recommended)
+   uv sync
 
-# Or with docker compose
-docker compose up -d
-```
+   # Or using pip
+   pip install -r requirements.txt
+   ```
+
+2. **Configure**:
+   ```bash
+   cp .env.example .env
+   # Edit .env and add your API configuration
+   ```
+
+3. **Start Server**:
+   ```bash
+   # Direct run
+   python start_proxy.py
+
+   # Or with UV
+   uv run claude-code-proxy
+   ```
 
 ### 4. Use with Claude Code
 
