@@ -243,19 +243,44 @@ response = httpx.post(
 
 ## Integration with Claude Code
 
-This proxy is designed to work seamlessly with Claude Code CLI:
+This proxy is designed to work seamlessly with the Claude Code CLI.
 
+### Method 1: Using Environment Variables (Temporary)
+
+You can pass the proxy endpoint and keys when starting the Claude Code session:
+
+**Linux / macOS:**
 ```bash
-# Start the proxy
-python start_proxy.py
+ANTHROPIC_BASE_URL=http://localhost:8082 ANTHROPIC_API_KEY="your-key-here" claude
+```
 
-# Use Claude Code with the proxy
-ANTHROPIC_BASE_URL=http://localhost:8082 claude
-
-# Or set permanently
-export ANTHROPIC_BASE_URL=http://localhost:8082
+**Windows (PowerShell):**
+```powershell
+$env:ANTHROPIC_BASE_URL="http://localhost:8082"
+$env:ANTHROPIC_API_KEY="your-key-here"
 claude
 ```
+
+### Method 2: Persistent Configuration via `settings.json` (Recommended)
+
+You can configure Claude Code persistently by adding the settings to its configuration file:
+
+1. **Locate or create the file**:
+   - **Linux & macOS**: `~/.claude/settings.json`
+   - **Windows**: `%USERPROFILE%\.claude\settings.json` (e.g., `C:\Users\Username\.claude\settings.json`)
+
+2. **Add the environment variables configuration**:
+   Insert the following JSON configuration:
+   ```json
+   {
+     "env": {
+       "ANTHROPIC_BASE_URL": "http://localhost:8082",
+       "ANTHROPIC_API_KEY": "your-key-here"
+     }
+   }
+   ```
+   *(Note: If you did not configure `ANTHROPIC_API_KEY` in the proxy's `.env`, you can use any dummy value like `"any-value"` for `ANTHROPIC_API_KEY` here).*
+
 
 ## Testing
 
