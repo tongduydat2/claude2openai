@@ -1,0 +1,314 @@
+{
+  "generated_at": "2026-06-04T00:00:00+07:00",
+  "currency": "USD",
+  "unit": "per_1_million_text_tokens",
+  "scope": "GPT-family and Codex text models with pricing verified from official OpenAI docs/pages available at generation time. This is not a live API export; always re-check /v1/models for your key access and OpenAI pricing pages for billing-critical use.",
+  "caveats": [
+    "Prices can change. Verify against official OpenAI pricing before production/billing decisions.",
+    "Batch API, Flex/Priority processing, data residency/regional processing, long-context surcharges, tool calls, audio, image, video, embeddings, fine-tuning, storage, and other non-text charges are not represented unless noted.",
+    "Some legacy/deprecated models may still be listed by docs but may not be available to your project/API key.",
+    "cached_input_usd_per_1m is null when the model page did not list cached input pricing or explicitly says no cached discount."
+  ],
+  "models": [
+    {
+      "id": "gpt-5.5",
+      "family": "gpt-5.5",
+      "status": "current",
+      "input_usd_per_1m": 5.0,
+      "cached_input_usd_per_1m": 0.5,
+      "output_usd_per_1m": 30.0,
+      "notes": "Long-context surcharge may apply for prompts >272K input tokens; regional processing has a 10% uplift.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.5"
+    },
+    {
+      "id": "gpt-5.5-pro",
+      "family": "gpt-5.5",
+      "status": "current",
+      "input_usd_per_1m": 30.0,
+      "cached_input_usd_per_1m": null,
+      "output_usd_per_1m": 180.0,
+      "notes": "No cached input discount; regional processing has a 10% uplift.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.5-pro"
+    },
+    {
+      "id": "gpt-5.4",
+      "family": "gpt-5.4",
+      "status": "current",
+      "input_usd_per_1m": 2.5,
+      "cached_input_usd_per_1m": 0.25,
+      "output_usd_per_1m": 15.0,
+      "notes": "Long-context surcharge may apply for prompts >272K input tokens; regional processing has a 10% uplift.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.4"
+    },
+    {
+      "id": "gpt-5.4-mini",
+      "family": "gpt-5.4",
+      "status": "current",
+      "input_usd_per_1m": 0.75,
+      "cached_input_usd_per_1m": 0.075,
+      "output_usd_per_1m": 4.5,
+      "notes": "Mini model; good for coding subagents and lower-cost workloads.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.4-mini"
+    },
+    {
+      "id": "gpt-5.4-nano",
+      "family": "gpt-5.4",
+      "status": "current",
+      "input_usd_per_1m": 0.2,
+      "cached_input_usd_per_1m": 0.02,
+      "output_usd_per_1m": 1.25,
+      "notes": "Nano model; regional processing has a 10% uplift.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.4-nano"
+    },
+    {
+      "id": "gpt-5.3-codex",
+      "family": "codex",
+      "status": "current",
+      "input_usd_per_1m": 1.75,
+      "cached_input_usd_per_1m": 0.175,
+      "output_usd_per_1m": 14.0,
+      "notes": "Agentic coding model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.3-codex"
+    },
+    {
+      "id": "gpt-5.3-chat-latest",
+      "family": "gpt-5.3",
+      "status": "current_alias",
+      "input_usd_per_1m": 1.75,
+      "cached_input_usd_per_1m": 0.175,
+      "output_usd_per_1m": 14.0,
+      "notes": "Chat alias/latest; verify availability with /v1/models.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.3-chat-latest"
+    },
+    {
+      "id": "gpt-5.2",
+      "family": "gpt-5.2",
+      "status": "current",
+      "input_usd_per_1m": 1.75,
+      "cached_input_usd_per_1m": 0.175,
+      "output_usd_per_1m": 14.0,
+      "notes": "Previous frontier model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.2"
+    },
+    {
+      "id": "gpt-5.2-chat-latest",
+      "family": "gpt-5.2",
+      "status": "current_alias",
+      "input_usd_per_1m": 1.75,
+      "cached_input_usd_per_1m": 0.175,
+      "output_usd_per_1m": 14.0,
+      "notes": "Chat alias/latest; verify availability with /v1/models.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.2-chat-latest"
+    },
+    {
+      "id": "gpt-5.2-codex",
+      "family": "codex",
+      "status": "deprecated",
+      "input_usd_per_1m": 1.75,
+      "cached_input_usd_per_1m": 0.175,
+      "output_usd_per_1m": 14.0,
+      "notes": "Deprecated per docs; prefer gpt-5.3-codex if available.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.2-codex"
+    },
+    {
+      "id": "gpt-5.1",
+      "family": "gpt-5.1",
+      "status": "current",
+      "input_usd_per_1m": 1.25,
+      "cached_input_usd_per_1m": 0.125,
+      "output_usd_per_1m": 10.0,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.1"
+    },
+    {
+      "id": "gpt-5.1-chat-latest",
+      "family": "gpt-5.1",
+      "status": "current_alias",
+      "input_usd_per_1m": 1.25,
+      "cached_input_usd_per_1m": 0.125,
+      "output_usd_per_1m": 10.0,
+      "notes": "Chat alias/latest; verify availability with /v1/models.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.1-chat-latest"
+    },
+    {
+      "id": "gpt-5.1-codex",
+      "family": "codex",
+      "status": "deprecated",
+      "input_usd_per_1m": 1.25,
+      "cached_input_usd_per_1m": 0.125,
+      "output_usd_per_1m": 10.0,
+      "notes": "Deprecated per docs; optimized for agentic coding.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex"
+    },
+    {
+      "id": "gpt-5.1-codex-max",
+      "family": "codex",
+      "status": "deprecated",
+      "input_usd_per_1m": 1.25,
+      "cached_input_usd_per_1m": 0.125,
+      "output_usd_per_1m": 10.0,
+      "notes": "Deprecated per docs; optimized for long-running coding tasks.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-max"
+    },
+    {
+      "id": "gpt-5.1-codex-mini",
+      "family": "codex",
+      "status": "deprecated",
+      "input_usd_per_1m": 0.25,
+      "cached_input_usd_per_1m": 0.025,
+      "output_usd_per_1m": 2.0,
+      "notes": "Deprecated per docs; smaller coding model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5.1-codex-mini"
+    },
+    {
+      "id": "gpt-5-codex",
+      "family": "codex",
+      "status": "deprecated",
+      "input_usd_per_1m": 1.25,
+      "cached_input_usd_per_1m": 0.125,
+      "output_usd_per_1m": 10.0,
+      "notes": "Deprecated per all-models page; optimized for agentic coding.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5-codex"
+    },
+    {
+      "id": "gpt-5",
+      "family": "gpt-5",
+      "status": "current",
+      "input_usd_per_1m": 1.25,
+      "cached_input_usd_per_1m": 0.125,
+      "output_usd_per_1m": 10.0,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5"
+    },
+    {
+      "id": "gpt-5-mini",
+      "family": "gpt-5",
+      "status": "current",
+      "input_usd_per_1m": 0.25,
+      "cached_input_usd_per_1m": 0.025,
+      "output_usd_per_1m": 2.0,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5-mini"
+    },
+    {
+      "id": "gpt-5-nano",
+      "family": "gpt-5",
+      "status": "current",
+      "input_usd_per_1m": 0.05,
+      "cached_input_usd_per_1m": 0.005,
+      "output_usd_per_1m": 0.4,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-5-nano"
+    },
+    {
+      "id": "gpt-4.5-preview",
+      "family": "gpt-4.5",
+      "status": "deprecated",
+      "input_usd_per_1m": 75.0,
+      "cached_input_usd_per_1m": 37.5,
+      "output_usd_per_1m": 150.0,
+      "notes": "Deprecated preview model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4.5-preview"
+    },
+    {
+      "id": "gpt-4.1",
+      "family": "gpt-4.1",
+      "status": "current",
+      "input_usd_per_1m": 2.0,
+      "cached_input_usd_per_1m": 0.5,
+      "output_usd_per_1m": 8.0,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4.1"
+    },
+    {
+      "id": "gpt-4.1-mini",
+      "family": "gpt-4.1",
+      "status": "current",
+      "input_usd_per_1m": 0.4,
+      "cached_input_usd_per_1m": 0.1,
+      "output_usd_per_1m": 1.6,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4.1-mini"
+    },
+    {
+      "id": "gpt-4.1-nano",
+      "family": "gpt-4.1",
+      "status": "current",
+      "input_usd_per_1m": 0.1,
+      "cached_input_usd_per_1m": 0.025,
+      "output_usd_per_1m": 0.4,
+      "notes": "",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4.1-nano"
+    },
+    {
+      "id": "gpt-4o",
+      "family": "gpt-4o",
+      "status": "current",
+      "input_usd_per_1m": 2.5,
+      "cached_input_usd_per_1m": 1.25,
+      "output_usd_per_1m": 10.0,
+      "notes": "Older versatile model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4o"
+    },
+    {
+      "id": "gpt-4o-mini",
+      "family": "gpt-4o",
+      "status": "current",
+      "input_usd_per_1m": 0.15,
+      "cached_input_usd_per_1m": 0.075,
+      "output_usd_per_1m": 0.6,
+      "notes": "Older low-cost model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4o-mini"
+    },
+    {
+      "id": "gpt-4",
+      "family": "gpt-4",
+      "status": "legacy",
+      "input_usd_per_1m": 30.0,
+      "cached_input_usd_per_1m": null,
+      "output_usd_per_1m": 60.0,
+      "notes": "Legacy GPT-4 model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4"
+    },
+    {
+      "id": "gpt-4-turbo",
+      "family": "gpt-4",
+      "status": "deprecated",
+      "input_usd_per_1m": 10.0,
+      "cached_input_usd_per_1m": null,
+      "output_usd_per_1m": 30.0,
+      "notes": "Older GPT-4 Turbo model; docs recommend newer models like GPT-4o.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4-turbo"
+    },
+    {
+      "id": "gpt-4-turbo-preview",
+      "family": "gpt-4",
+      "status": "deprecated",
+      "input_usd_per_1m": 10.0,
+      "cached_input_usd_per_1m": null,
+      "output_usd_per_1m": 30.0,
+      "notes": "Older preview model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-4-turbo-preview"
+    },
+    {
+      "id": "gpt-3.5-turbo",
+      "family": "gpt-3.5",
+      "status": "legacy",
+      "input_usd_per_1m": 0.5,
+      "cached_input_usd_per_1m": null,
+      "output_usd_per_1m": 1.5,
+      "notes": "Legacy; docs recommend gpt-4o-mini instead.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo"
+    },
+    {
+      "id": "gpt-3.5-turbo-instruct",
+      "family": "gpt-3.5",
+      "status": "deprecated",
+      "input_usd_per_1m": 1.5,
+      "cached_input_usd_per_1m": null,
+      "output_usd_per_1m": 2.0,
+      "notes": "Deprecated instruct model.",
+      "source_url": "https://developers.openai.com/api/docs/models/gpt-3.5-turbo-instruct"
+    }
+  ]
+}

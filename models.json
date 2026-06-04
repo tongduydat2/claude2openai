@@ -1,0 +1,16 @@
+{
+  "default_model": "gpt-5.4-mini",
+  "claude-opus-latest": "gpt-5.4",
+  "claude-sonnet-latest": "gpt-5.4",
+  "claude-haiku-latest": "gpt-5.4-mini",
+
+  "claude-opus-4-8": "gpt-5.4",
+  "claude-opus-4.8": "gpt-5.4",
+  "claude-4-opus": "gpt-5.4",
+  "claude-opus-4": "gpt-5.4",
+
+  "claude-sonnet-4-6": "gpt-5.4-mini",
+  "claude-sonnet-4.6": "gpt-5.4-mini",
+  "claude-4-sonnet": "gpt-5.4-mini",
+  "claude-sonnet-4": "gpt-5.4-mini"
+}
