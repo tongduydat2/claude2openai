@@ -42,7 +42,7 @@
         }
 
         header {
-            padding: 2rem 5%;
+            padding: 1.5rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -85,12 +85,14 @@
             max-width: 1400px;
             margin: 0 auto;
             width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
         }
 
         .controls {
             display: flex;
-            gap: 1rem;
-            margin-bottom: 2rem;
+            gap: 0.5rem;
             background: var(--bg-card);
             padding: 0.5rem;
             border-radius: 12px;
@@ -104,7 +106,7 @@
             background: transparent;
             border: none;
             color: var(--text-secondary);
-            padding: 0.5rem 1.25rem;
+            padding: 0.5rem 1rem;
             border-radius: 8px;
             font-size: 0.875rem;
             font-weight: 500;
@@ -133,10 +135,8 @@
             position: relative;
             overflow: hidden;
             transition: transform 0.3s ease;
-        }
-
-        .card:hover {
-            transform: translateY(-2px);
+            display: flex;
+            flex-direction: column;
         }
 
         .card::before {
@@ -150,33 +150,175 @@
             opacity: 0.5;
         }
 
-        .chart-container {
-            position: relative;
-            height: 60vh;
-            width: 100%;
+        /* Top Summary Area */
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
         }
 
-        .summary-grid {
+        .stat-card {
             display: flex;
-            gap: 2rem;
-            margin-bottom: 2rem;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .stat-header {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-weight: 600;
+        }
+
+        .stat-body {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-col {
+            display: flex;
+            flex-direction: column;
+            gap: 0.25rem;
+        }
+        
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .stat-value.claude { color: var(--accent-primary); }
+        .stat-value.openai { color: var(--accent-secondary); }
+
+        /* Charts Area */
+        .charts-row {
+            display: flex;
+            gap: 1.5rem;
             flex-wrap: wrap;
         }
 
-        .summary-card {
-            flex: 1;
-            min-width: 320px;
-            padding: 1.5rem;
+        .main-chart-card {
+            flex: 2;
+            min-width: 500px;
         }
 
-        .debug-state {
-            margin-top: 1rem;
-            color: #e2e8f0;
+        .doughnut-chart-card {
+            flex: 1;
+            min-width: 300px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .chart-tabs {
+            display: flex;
+            gap: 0.5rem;
+            border-bottom: 1px solid var(--border-color);
+            width: 100%;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .chart-tab {
+            background: none;
+            border: none;
+            color: var(--text-secondary);
+            padding: 0.5rem 1rem;
+            font-size: 0.875rem;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+
+        .chart-tab:hover {
+            color: var(--text-primary);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chart-tab.active {
+            color: var(--text-primary);
+            background: rgba(59, 130, 246, 0.2);
+            font-weight: 500;
+        }
+
+        .chart-container {
+            position: relative;
+            height: 400px;
+            width: 100%;
+        }
+
+        /* Data Table */
+        .table-container {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+
+        th {
+            padding: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            font-weight: 600;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        th:hover {
+            color: var(--text-primary);
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
             font-size: 0.875rem;
         }
 
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .model-badge {
+            display: inline-block;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            background: rgba(59, 130, 246, 0.1);
+            color: #60a5fa;
+            font-size: 0.75rem;
+            font-family: monospace;
+        }
+
+        /* Utilities */
         .empty-state {
             color: var(--text-secondary);
+            text-align: center;
+            padding: 2rem;
+            width: 100%;
         }
 
         .loading {
@@ -205,16 +347,11 @@
             to { transform: rotate(360deg); }
         }
 
-        .hidden {
-            opacity: 0;
-            pointer-events: none;
-        }
+        .hidden { opacity: 0; pointer-events: none; }
         
-        .footer {
-            text-align: center;
-            padding: 2rem;
-            color: var(--text-secondary);
-            font-size: 0.875rem;
+        @media (max-width: 1024px) {
+            .charts-row { flex-direction: column; }
+            .main-chart-card, .doughnut-chart-card { min-width: 100%; }
         }
     </style>
 </head>
@@ -223,105 +360,146 @@
     <header>
         <div class="logo-container">
             <div class="logo-icon">C</div>
-            <h1>Claude Proxy <span style="color: var(--text-secondary); font-weight: 400;">| Token Usage</span></h1>
+            <h1>Claude Proxy <span style="color: var(--text-secondary); font-weight: 400;">| Dashboard</span></h1>
+        </div>
+        <div class="controls" id="time-controls">
+            <button class="time-btn active" data-time="hour">24h</button>
+            <button class="time-btn" data-time="day">30 Days</button>
+            <button class="time-btn" data-time="week">12 Weeks</button>
+            <button class="time-btn" data-time="month">12 Months</button>
         </div>
     </header>
 
     <div class="container">
-        <div class="controls" id="time-controls">
-            <button class="time-btn" data-time="hour">Past 24 Hours</button>
-            <button class="time-btn active" data-time="day">Past 30 Days</button>
-            <button class="time-btn" data-time="week">Past 12 Weeks</button>
-            <button class="time-btn" data-time="month">Past 12 Months</button>
-        </div>
-
+        <!-- Top Summary Cards -->
         <div class="summary-grid">
-            <div class="card summary-card">
-                <h3 style="color: var(--text-primary); font-size: 1rem; font-weight: 600; margin-bottom: 1rem;">Claude</h3>
-                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px;">Estimated Cost</span>
-                    <div id="claude-total-cost" style="font-size: 2rem; font-weight: 700; color: var(--accent-primary);">$0.00</div>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Total Tokens</span>
-                    <span id="claude-total-tokens" style="color: var(--text-primary); font-weight: 600;">0</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Input Tokens</span>
-                    <span id="claude-input-tokens" style="color: var(--text-primary); font-weight: 500;">0</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Output Tokens</span>
-                    <span id="claude-output-tokens" style="color: var(--text-primary); font-weight: 500;">0</span>
+            <div class="card stat-card">
+                <div class="stat-header">Estimated Cost</div>
+                <div class="stat-body">
+                    <div class="stat-col">
+                        <span class="stat-label">Claude (Frontend)</span>
+                        <span class="stat-value claude" id="stat-claude-cost">$0.00</span>
+                    </div>
+                    <div class="stat-col" style="text-align: right;">
+                        <span class="stat-label">OpenAI (Backend)</span>
+                        <span class="stat-value openai" id="stat-openai-cost">$0.00</span>
+                    </div>
                 </div>
             </div>
-            <div class="card summary-card">
-                <h3 style="color: var(--text-primary); font-size: 1rem; font-weight: 600; margin-bottom: 1rem;">OpenAI gốc</h3>
-                <div style="display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem; text-transform: uppercase; letter-spacing: 1px;">Estimated Cost</span>
-                    <div id="openai-total-cost" style="font-size: 2rem; font-weight: 700; color: var(--accent-secondary);">$0.00</div>
+            <div class="card stat-card">
+                <div class="stat-header">Total Requests</div>
+                <div class="stat-body">
+                    <div class="stat-col">
+                        <span class="stat-label">Claude (Frontend)</span>
+                        <span class="stat-value claude" id="stat-claude-reqs" style="color: var(--text-primary);">0</span>
+                    </div>
+                    <div class="stat-col" style="text-align: right;">
+                        <span class="stat-label">OpenAI (Backend)</span>
+                        <span class="stat-value openai" id="stat-openai-reqs" style="color: var(--text-primary);">0</span>
+                    </div>
                 </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Total Tokens</span>
-                    <span id="openai-total-tokens" style="color: var(--text-primary); font-weight: 600;">0</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; margin-bottom: 0.35rem; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Input Tokens</span>
-                    <span id="openai-input-tokens" style="color: var(--text-primary); font-weight: 500;">0</span>
-                </div>
-                <div style="display: flex; justify-content: space-between; gap: 1rem;">
-                    <span style="color: var(--text-secondary); font-size: 0.875rem;">Output Tokens</span>
-                    <span id="openai-output-tokens" style="color: var(--text-primary); font-weight: 500;">0</span>
+            </div>
+            <div class="card stat-card">
+                <div class="stat-header">Total Tokens</div>
+                <div class="stat-body">
+                    <div class="stat-col">
+                        <span class="stat-label">Claude (Frontend)</span>
+                        <span class="stat-value claude" id="stat-claude-tokens" style="color: var(--text-primary); font-size: 1.25rem;">0</span>
+                    </div>
+                    <div class="stat-col" style="text-align: right;">
+                        <span class="stat-label">OpenAI (Backend)</span>
+                        <span class="stat-value openai" id="stat-openai-tokens" style="color: var(--text-primary); font-size: 1.25rem;">0</span>
+                    </div>
                 </div>
             </div>
         </div>
 
+        <!-- Charts Area -->
+        <div class="charts-row">
+            <div class="card main-chart-card">
+                <div class="loading" id="loader">
+                    <div class="spinner"></div>
+                </div>
+                <div class="chart-header">
+                    <h3 style="font-weight: 600;">Usage Trends</h3>
+                    <div class="controls" id="view-controls" style="margin: 0;">
+                        <button class="time-btn active" data-view="claude">Claude View</button>
+                        <button class="time-btn" data-view="openai">OpenAI View</button>
+                    </div>
+                </div>
+                
+                <div class="chart-tabs" id="metric-tabs">
+                    <button class="chart-tab active" data-metric="cost">Estimated Cost</button>
+                    <button class="chart-tab" data-metric="requests">Requests</button>
+                    <button class="chart-tab" data-metric="input">Input Tokens</button>
+                    <button class="chart-tab" data-metric="output">Output Tokens</button>
+                </div>
+
+                <div id="chart-empty-state" class="empty-state" style="display: none;">No data available.</div>
+                <div class="chart-container" id="line-chart-wrapper">
+                    <canvas id="lineChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card doughnut-chart-card">
+                <h3 style="font-weight: 600; width: 100%; margin-bottom: 1rem;">Cost Distribution</h3>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="doughnutChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Data Table -->
         <div class="card">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 1rem;">
-                <h3 style="color: var(--text-primary); font-weight: 600; font-size: 1.1rem; margin: 0;">Usage Chart</h3>
-                <div class="controls" id="chart-view-controls" style="margin-bottom: 0;">
-                    <button class="time-btn active" data-view="claude">Claude (Frontend)</button>
-                    <button class="time-btn" data-view="openai">OpenAI (Backend)</button>
-                </div>
-            </div>
-            <div id="chart-empty-state" class="empty-state" style="display: none; margin: 1rem 0 0;">No usage data for the selected view.</div>
-            </div>
-            <div class="loading" id="loader">
-                <div class="spinner"></div>
-            </div>
-            <div class="chart-container">
-                <canvas id="usageChart"></canvas>
-            </div>
-        </div>
-
-        <div style="margin-top: 2rem;">
-            <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-weight: 600; font-size: 1.25rem;">Claude Aliases (Frontend)</h3>
-            <div id="claude-breakdown" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin-bottom: 2rem;">
-                <!-- Dynamically populated by JS -->
-            </div>
-            
-            <h3 style="color: var(--text-primary); margin-bottom: 1rem; font-weight: 600; font-size: 1.25rem;">OpenAI API (Backend)</h3>
-            <div id="openai-breakdown" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem;">
-                <!-- Dynamically populated by JS -->
+            <h3 style="font-weight: 600; margin-bottom: 1rem;" id="table-title">Model Breakdown</h3>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th data-sort="model">Model Name</th>
+                            <th id="th-mapped">Mapped To (Backend)</th>
+                            <th data-sort="requests" style="text-align: right;">Requests</th>
+                            <th data-sort="input" style="text-align: right;">Input Tokens</th>
+                            <th data-sort="output" style="text-align: right;">Output Tokens</th>
+                            <th data-sort="cost" style="text-align: right;">Cost (USD)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-body">
+                        <!-- Populated by JS -->
+                    </tbody>
+                </table>
             </div>
         </div>
-        <div id="debug-state" style="margin-top: 1rem; color: #e2e8f0;">Loading dashboard…</div>
-    </div>
-    
-    <div class="footer">
-        Automatically tracks token usage for all requests through the proxy.
+        <div id="debug-state" style="text-align: center; color: #64748b; font-size: 0.75rem; margin-top: 1rem;">Initializing...</div>
     </div>
 
     <script>
-        let chartInstance = null;
-        let currentChartData = null;
+        let lineChartInstance = null;
+        let doughnutChartInstance = null;
+        let currentData = null; // Holds the processed data structure
+        let rawResponseData = null; // Holds the raw API response
+
+        // State variables
         let currentView = 'claude'; // 'claude' or 'openai'
-        
+        let currentMetric = 'cost'; // 'cost', 'requests', 'input', 'output'
+        let currentSort = { column: 'cost', desc: true };
+
         const loader = document.getElementById('loader');
-        
-        // Fallback rates if missing from backend
         const FALLBACK_RATES = { in: 1.00, out: 2.00 };
 
+        // Color palette for charts
+        const colors = [
+            { bg: 'rgba(59, 130, 246, 0.2)', border: 'rgba(59, 130, 246, 1)' },   // blue
+            { bg: 'rgba(139, 92, 246, 0.2)', border: 'rgba(139, 92, 246, 1)' },   // purple
+            { bg: 'rgba(16, 185, 129, 0.2)', border: 'rgba(16, 185, 129, 1)' },   // emerald
+            { bg: 'rgba(245, 158, 11, 0.2)', border: 'rgba(245, 158, 11, 1)' },   // amber
+            { bg: 'rgba(236, 72, 153, 0.2)', border: 'rgba(236, 72, 153, 1)' },   // pink
+            { bg: 'rgba(14, 165, 233, 0.2)', border: 'rgba(14, 165, 233, 1)' },   // sky
+            { bg: 'rgba(244, 63, 94, 0.2)', border: 'rgba(244, 63, 94, 1)' },     // rose
+            { bg: 'rgba(34, 197, 94, 0.2)', border: 'rgba(34, 197, 94, 1)' }      // green
+        ];
+
+        // Core Helper Functions
         function getModelMeta(model, data) {
             const pricing = data?.pricing || {};
             const mappings = data?.mappings || {};
@@ -348,63 +526,47 @@
             const rates = pricing[billingModel] || pricing[model] || FALLBACK_RATES;
             return (inTokens / 1000000) * rates.in + (outTokens / 1000000) * rates.out;
         }
-        
-        // Color palette for different models
-        const colors = [
-            { bg: 'rgba(59, 130, 246, 0.2)', border: 'rgba(59, 130, 246, 1)' }, // blue
-            { bg: 'rgba(139, 92, 246, 0.2)', border: 'rgba(139, 92, 246, 1)' }, // purple
-            { bg: 'rgba(16, 185, 129, 0.2)', border: 'rgba(16, 185, 129, 1)' }, // emerald
-            { bg: 'rgba(245, 158, 11, 0.2)', border: 'rgba(245, 158, 11, 1)' }, // amber
-            { bg: 'rgba(236, 72, 153, 0.2)', border: 'rgba(236, 72, 153, 1)' }  // pink
-        ];
 
+        // Fetch & Process Data
         async function fetchStats(timeframe) {
             const debugState = document.getElementById('debug-state');
-            const emptyState = document.getElementById('chart-empty-state');
             loader.classList.remove('hidden');
             try {
-                debugState.innerText = 'Fetching usage stats…';
+                debugState.innerText = 'Fetching usage stats...';
                 const response = await fetch(`/api/usage_stats?timeframe=${timeframe}`);
-                debugState.innerText = `API status: ${response.status}`;
                 const data = await response.json();
-                debugState.innerText = `datasets=${Array.isArray(data.datasets) ? data.datasets.length : 'n/a'}, labels=${Array.isArray(data.labels) ? data.labels.length : 'n/a'}`;
+                
                 if (!data || !Array.isArray(data.datasets)) {
                     throw new Error('Invalid usage stats payload');
                 }
-                renderChart(data);
+                
+                rawResponseData = data;
+                processData(data);
+                updateUI();
+                debugState.innerText = `Data loaded successfully.`;
             } catch (error) {
                 console.error("Failed to fetch stats:", error);
                 debugState.innerText = `Error: ${error.message}`;
-                document.getElementById('claude-total-cost').innerText = '$0.00';
-                document.getElementById('claude-total-tokens').innerText = '0';
-                document.getElementById('claude-input-tokens').innerText = '0';
-                document.getElementById('claude-output-tokens').innerText = '0';
-                document.getElementById('openai-total-cost').innerText = '$0.00';
-                document.getElementById('openai-total-tokens').innerText = '0';
-                document.getElementById('openai-input-tokens').innerText = '0';
-                document.getElementById('openai-output-tokens').innerText = '0';
-                document.getElementById('claude-breakdown').innerHTML = '<div class="empty-state">No Claude usage data.</div>';
-                document.getElementById('openai-breakdown').innerHTML = '<div class="empty-state">No OpenAI usage data.</div>';
-                emptyState.style.display = 'block';
+                // Handle empty state manually
+                document.getElementById('chart-empty-state').style.display = 'block';
+                document.getElementById('line-chart-wrapper').style.display = 'none';
             } finally {
                 loader.classList.add('hidden');
             }
         }
 
-        function renderChart(data) {
-            const claudeBreakdownEl = document.getElementById('claude-breakdown');
-            const openaiBreakdownEl = document.getElementById('openai-breakdown');
-            const emptyState = document.getElementById('chart-empty-state');
-            claudeBreakdownEl.innerHTML = '';
-            openaiBreakdownEl.innerHTML = '';
-
+        function processData(data) {
             const summary = {
-                claude: { input: 0, output: 0, tokens: 0, cost: 0 },
-                openai: { input: 0, output: 0, tokens: 0, cost: 0 }
+                claude: { input: 0, output: 0, tokens: 0, requests: 0, cost: 0 },
+                openai: { input: 0, output: 0, tokens: 0, requests: 0, cost: 0 }
             };
-            const openaiAggregates = {};
+
             const claudeDatasets = [];
             const openaiDatasetsMap = {};
+            
+            // For the table
+            const claudeTableData = [];
+            const openaiTableDataMap = {};
 
             data.datasets.forEach((ds, index) => {
                 const colorScheme = colors[index % colors.length];
@@ -412,213 +574,336 @@
                 const resolvedModel = modelMeta.resolvedModel;
                 const bucket = modelMeta.kind === 'claude' ? 'claude' : 'openai';
 
-                ds.backgroundColor = colorScheme.bg;
-                ds.borderColor = colorScheme.border;
-                ds.pointBackgroundColor = colorScheme.border;
-
-                let modelInputTokens = 0;
-                let modelOutputTokens = 0;
+                let modelInput = 0;
+                let modelOutput = 0;
                 let modelTokens = 0;
+                let modelRequests = 0;
                 let modelCost = 0;
+
+                const costArray = [];
 
                 for (let i = 0; i < ds.data.length; i++) {
                     const inT = ds.in_tokens[i] || 0;
                     const outT = ds.out_tokens[i] || 0;
+                    const reqs = ds.requests ? ds.requests[i] : 0;
                     const totalT = ds.data[i] || 0;
                     const cost = getCost(ds.label, inT, outT, data, resolvedModel);
 
-                    modelInputTokens += inT;
-                    modelOutputTokens += outT;
+                    modelInput += inT;
+                    modelOutput += outT;
                     modelTokens += totalT;
+                    modelRequests += reqs;
                     modelCost += cost;
+                    costArray.push(cost);
                 }
 
-                summary[bucket].input += modelInputTokens;
-                summary[bucket].output += modelOutputTokens;
+                // Update Summaries
+                summary[bucket].input += modelInput;
+                summary[bucket].output += modelOutput;
                 summary[bucket].tokens += modelTokens;
+                summary[bucket].requests += modelRequests;
                 summary[bucket].cost += modelCost;
 
+                // Everything ultimately counts towards backend (OpenAI) summary too
+                if (bucket === 'claude') {
+                    summary.openai.input += modelInput;
+                    summary.openai.output += modelOutput;
+                    summary.openai.tokens += modelTokens;
+                    summary.openai.requests += modelRequests;
+                    summary.openai.cost += modelCost;
+                }
+
+                // Build Datasets for Charts
+                const baseDsConfig = {
+                    label: ds.label,
+                    originalLabel: ds.label,
+                    resolvedModel: resolvedModel,
+                    backgroundColor: colorScheme.bg,
+                    borderColor: colorScheme.border,
+                    pointBackgroundColor: colorScheme.border,
+                    borderWidth: 2,
+                    tension: 0.3,
+                    fill: true,
+                    // Store all arrays for easy swapping
+                    arrays: {
+                        cost: costArray,
+                        requests: ds.requests || new Array(data.labels.length).fill(0),
+                        input: ds.in_tokens,
+                        output: ds.out_tokens,
+                        tokens: ds.data
+                    }
+                };
+
                 if (modelMeta.kind === 'claude') {
-                    claudeDatasets.push(ds);
-
-                    const card = document.createElement('div');
-                    card.className = 'card';
-                    card.style.padding = '1.25rem';
-                    card.style.borderTop = `3px solid ${colorScheme.border}`;
-                    card.innerHTML = `
-                        <h4 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 0.25rem; word-break: break-all;">${ds.label}</h4>
-                        <div style="color: var(--accent-primary); font-size: 0.75rem; margin-bottom: 0.75rem; font-weight: 500;">▶ Mapped to: ${resolvedModel}</div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
-                            <span style="color: var(--text-secondary); font-size: 0.875rem;">Input / Output:</span>
-                            <span style="color: var(--text-primary); font-weight: 500;">${modelInputTokens.toLocaleString()} / ${modelOutputTokens.toLocaleString()}</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
-                            <span style="color: var(--text-secondary); font-size: 0.875rem;">Tokens:</span>
-                            <span style="color: var(--text-primary); font-weight: 500;">${modelTokens.toLocaleString()}</span>
-                        </div>
-                        <div style="display: flex; justify-content: space-between;">
-                            <span style="color: var(--text-secondary); font-size: 0.875rem;">Cost:</span>
-                            <span style="color: var(--accent-primary); font-weight: 600;">$${modelCost.toFixed(4)}</span>
-                        </div>
-                    `;
-                    claudeBreakdownEl.appendChild(card);
+                    claudeDatasets.push(baseDsConfig);
+                    claudeTableData.push({
+                        model: ds.label,
+                        resolvedModel: resolvedModel,
+                        requests: modelRequests,
+                        input: modelInput,
+                        output: modelOutput,
+                        cost: modelCost
+                    });
                 }
 
-                if (modelMeta.kind === 'openai') {
-                    if (!openaiAggregates[resolvedModel]) {
-                        openaiAggregates[resolvedModel] = { input: 0, output: 0, tokens: 0, cost: 0 };
-                    }
-                    openaiAggregates[resolvedModel].input += modelInputTokens;
-                    openaiAggregates[resolvedModel].output += modelOutputTokens;
-                    openaiAggregates[resolvedModel].tokens += modelTokens;
-                    openaiAggregates[resolvedModel].cost += modelCost;
-
-                    if (!openaiDatasetsMap[resolvedModel]) {
-                        openaiDatasetsMap[resolvedModel] = {
-                            label: resolvedModel,
-                            data: new Array(data.labels.length).fill(0),
-                            in_tokens: new Array(data.labels.length).fill(0),
-                            out_tokens: new Array(data.labels.length).fill(0),
-                            borderWidth: 2,
-                            tension: 0.3,
-                            fill: true
-                        };
-                    }
-
-                    for (let i = 0; i < data.labels.length; i++) {
-                        openaiDatasetsMap[resolvedModel].data[i] += ds.data[i] || 0;
-                        openaiDatasetsMap[resolvedModel].in_tokens[i] += ds.in_tokens[i] || 0;
-                        openaiDatasetsMap[resolvedModel].out_tokens[i] += ds.out_tokens[i] || 0;
-                    }
+                // Aggregate for OpenAI View
+                if (!openaiDatasetsMap[resolvedModel]) {
+                    openaiDatasetsMap[resolvedModel] = {
+                        label: resolvedModel,
+                        originalLabel: resolvedModel,
+                        resolvedModel: resolvedModel,
+                        borderWidth: 2,
+                        tension: 0.3,
+                        fill: true,
+                        arrays: {
+                            cost: new Array(data.labels.length).fill(0),
+                            requests: new Array(data.labels.length).fill(0),
+                            input: new Array(data.labels.length).fill(0),
+                            output: new Array(data.labels.length).fill(0),
+                            tokens: new Array(data.labels.length).fill(0)
+                        }
+                    };
                 }
+                
+                if (!openaiTableDataMap[resolvedModel]) {
+                    openaiTableDataMap[resolvedModel] = {
+                        model: resolvedModel,
+                        resolvedModel: null, // N/A for backend view
+                        requests: 0, input: 0, output: 0, cost: 0
+                    };
+                }
+
+                const targetDs = openaiDatasetsMap[resolvedModel];
+                for (let i = 0; i < data.labels.length; i++) {
+                    targetDs.arrays.cost[i] += costArray[i];
+                    targetDs.arrays.requests[i] += ds.requests ? ds.requests[i] : 0;
+                    targetDs.arrays.input[i] += ds.in_tokens[i] || 0;
+                    targetDs.arrays.output[i] += ds.out_tokens[i] || 0;
+                    targetDs.arrays.tokens[i] += ds.data[i] || 0;
+                }
+
+                const targetRow = openaiTableDataMap[resolvedModel];
+                targetRow.requests += modelRequests;
+                targetRow.input += modelInput;
+                targetRow.output += modelOutput;
+                targetRow.cost += modelCost;
             });
 
-            currentChartData = {
+            // Assign colors to OpenAI aggregates
+            const openaiDatasets = Object.values(openaiDatasetsMap).map((ds, idx) => {
+                const colorScheme = colors[(idx + 3) % colors.length];
+                ds.backgroundColor = colorScheme.bg;
+                ds.borderColor = colorScheme.border;
+                ds.pointBackgroundColor = colorScheme.border;
+                return ds;
+            });
+
+            currentData = {
                 labels: data.labels,
-                claudeDatasets,
-                openaiDatasets: Object.values(openaiDatasetsMap),
-                rawData: data
+                summary: summary,
+                claude: { datasets: claudeDatasets, table: claudeTableData },
+                openai: { datasets: openaiDatasets, table: Object.values(openaiTableDataMap) }
             };
-
-            emptyState.style.display = (!claudeDatasets.length && !Object.keys(openaiDatasetsMap).length) ? 'block' : 'none';
-
-            Object.entries(openaiAggregates).forEach(([backendModel, agg], index) => {
-                const colorScheme = colors[(index + 3) % colors.length];
-                const card = document.createElement('div');
-                card.className = 'card';
-                card.style.padding = '1.25rem';
-                card.style.borderTop = `3px solid ${colorScheme.border}`;
-                card.innerHTML = `
-                    <h4 style="color: var(--text-primary); font-size: 1rem; margin-bottom: 1rem; word-break: break-all; display: flex; align-items: center; gap: 8px;">
-                        <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background-color: var(--accent-secondary);"></span>
-                        ${backendModel}
-                    </h4>
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
-                        <span style="color: var(--text-secondary); font-size: 0.875rem;">Input / Output:</span>
-                        <span style="color: var(--text-primary); font-weight: 500;">${agg.input.toLocaleString()} / ${agg.output.toLocaleString()}</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between; margin-bottom: 0.25rem;">
-                        <span style="color: var(--text-secondary); font-size: 0.875rem;">Total Tokens:</span>
-                        <span style="color: var(--text-primary); font-weight: 500;">${agg.tokens.toLocaleString()}</span>
-                    </div>
-                    <div style="display: flex; justify-content: space-between;">
-                        <span style="color: var(--text-secondary); font-size: 0.875rem;">Total Cost:</span>
-                        <span style="color: var(--accent-primary); font-weight: 600;">$${agg.cost.toFixed(4)}</span>
-                    </div>
-                `;
-                openaiBreakdownEl.appendChild(card);
-            });
-
-            if (!claudeDatasets.length) {
-                claudeBreakdownEl.innerHTML = '<div class="empty-state">No Claude usage data.</div>';
-            }
-            if (!Object.keys(openaiAggregates).length) {
-                openaiBreakdownEl.innerHTML = '<div class="empty-state">No OpenAI usage data.</div>';
-            }
-
-            document.getElementById('claude-total-cost').innerText = '$' + summary.claude.cost.toFixed(4);
-            document.getElementById('claude-total-tokens').innerText = summary.claude.tokens.toLocaleString();
-            document.getElementById('claude-input-tokens').innerText = summary.claude.input.toLocaleString();
-            document.getElementById('claude-output-tokens').innerText = summary.claude.output.toLocaleString();
-            document.getElementById('openai-total-cost').innerText = '$' + summary.openai.cost.toFixed(4);
-            document.getElementById('openai-total-tokens').innerText = summary.openai.tokens.toLocaleString();
-            document.getElementById('openai-input-tokens').innerText = summary.openai.input.toLocaleString();
-            document.getElementById('openai-output-tokens').innerText = summary.openai.output.toLocaleString();
-
-            renderChart();
         }
 
-        function renderChart() {
-            if (!currentChartData) return;
-            
-            const datasetsToUse = currentView === 'claude' ? currentChartData.claudeDatasets : currentChartData.openaiDatasets;
-            const dataToUse = currentChartData.rawData;
-            const emptyState = document.getElementById('chart-empty-state');
+        // UI Updaters
+        function updateUI() {
+            if (!currentData) return;
+            updateSummaryCards();
+            updateCharts();
+            updateTable();
+        }
 
-            if (!datasetsToUse.length) {
+        function updateSummaryCards() {
+            const sum = currentData.summary;
+            document.getElementById('stat-claude-cost').innerText = '$' + sum.claude.cost.toFixed(4);
+            document.getElementById('stat-openai-cost').innerText = '$' + sum.openai.cost.toFixed(4);
+            
+            document.getElementById('stat-claude-reqs').innerText = sum.claude.requests.toLocaleString();
+            document.getElementById('stat-openai-reqs').innerText = sum.openai.requests.toLocaleString();
+            
+            document.getElementById('stat-claude-tokens').innerText = (sum.claude.tokens / 1000000).toFixed(2) + 'M';
+            document.getElementById('stat-openai-tokens').innerText = (sum.openai.tokens / 1000000).toFixed(2) + 'M';
+        }
+
+        function updateCharts() {
+            const viewData = currentData[currentView];
+            const datasets = viewData.datasets;
+            
+            const emptyState = document.getElementById('chart-empty-state');
+            const lineWrapper = document.getElementById('line-chart-wrapper');
+
+            if (!datasets.length) {
                 emptyState.style.display = 'block';
-                if (chartInstance) {
-                    chartInstance.destroy();
-                    chartInstance = null;
-                }
+                lineWrapper.style.display = 'none';
+                if (lineChartInstance) lineChartInstance.destroy();
+                if (doughnutChartInstance) doughnutChartInstance.destroy();
                 return;
             }
 
             emptyState.style.display = 'none';
+            lineWrapper.style.display = 'block';
 
-            datasetsToUse.forEach((ds, index) => {
-                const colorScheme = colors[index % colors.length];
-                ds.backgroundColor = colorScheme.bg;
-                ds.borderColor = colorScheme.border;
-                ds.pointBackgroundColor = colorScheme.border;
-            });
+            // Prepare Line Chart Data
+            const isCurrency = (currentMetric === 'cost');
+            const lineDatasets = datasets.map(ds => ({
+                label: ds.label,
+                backgroundColor: ds.backgroundColor,
+                borderColor: ds.borderColor,
+                pointBackgroundColor: ds.pointBackgroundColor,
+                borderWidth: ds.borderWidth,
+                tension: ds.tension,
+                fill: ds.fill,
+                data: ds.arrays[currentMetric]
+            }));
 
-            if (chartInstance) {
-                chartInstance.destroy();
-            }
-
-            const ctx = document.getElementById('usageChart').getContext('2d');
-            chartInstance = new Chart(ctx, {
+            // Render Line Chart
+            const lineCtx = document.getElementById('lineChart').getContext('2d');
+            if (lineChartInstance) lineChartInstance.destroy();
+            
+            lineChartInstance = new Chart(lineCtx, {
                 type: 'line',
-                data: {
-                    labels: currentChartData.labels,
-                    datasets: datasetsToUse
-                },
+                data: { labels: currentData.labels, datasets: lineDatasets },
                 options: {
                     responsive: true,
                     maintainAspectRatio: false,
                     interaction: { mode: 'index', intersect: false },
                     plugins: {
-                        legend: {
-                            position: 'top',
-                            labels: { color: '#94a3b8', font: { family: "'Inter', sans-serif" } }
-                        },
+                        legend: { position: 'top', labels: { color: '#94a3b8' } },
                         tooltip: {
                             backgroundColor: 'rgba(15, 23, 42, 0.9)',
                             callbacks: {
                                 label: function(context) {
-                                    const ds = context.dataset;
-                                    const idx = context.dataIndex;
-                                    const inT = ds.in_tokens[idx] || 0;
-                                    const outT = ds.out_tokens[idx] || 0;
-                                    const cost = getCost(ds.label, inT, outT, dataToUse, ds.label);
-                                    return [
-                                        `${ds.label}: ${context.raw.toLocaleString()} tokens`,
-                                        `  In: ${inT.toLocaleString()} | Out: ${outT.toLocaleString()}`,
-                                        `  Est. Cost: $${cost.toFixed(4)}`
-                                    ];
+                                    let val = context.raw;
+                                    return isCurrency 
+                                        ? `${context.dataset.label}: $${val.toFixed(4)}`
+                                        : `${context.dataset.label}: ${val.toLocaleString()}`;
                                 }
                             }
                         }
                     },
                     scales: {
-                        x: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false }, ticks: { color: '#64748b' } },
-                        y: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)', drawBorder: false }, ticks: { color: '#64748b', callback: (v) => v >= 1000000 ? (v/1000000).toFixed(1)+'M' : (v >= 1000 ? (v/1000).toFixed(1)+'k' : v) } }
+                        x: { stacked: true, grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#64748b' } },
+                        y: { 
+                            stacked: true, 
+                            grid: { color: 'rgba(255,255,255,0.05)' }, 
+                            ticks: { 
+                                color: '#64748b',
+                                callback: function(v) {
+                                    if (isCurrency) return '$' + v.toFixed(2);
+                                    return v >= 1000000 ? (v/1000000).toFixed(1)+'M' : (v >= 1000 ? (v/1000).toFixed(1)+'k' : v);
+                                }
+                            } 
+                        }
                     }
+                }
+            });
+
+            // Prepare Doughnut Chart Data (Always based on Cost)
+            const doughnutData = [];
+            const doughnutLabels = [];
+            const doughnutBgColors = [];
+            const doughnutBorderColors = [];
+
+            viewData.table.forEach((row, i) => {
+                if (row.cost > 0) {
+                    doughnutLabels.push(row.model);
+                    doughnutData.push(row.cost);
+                    // Match colors roughly
+                    const c = colors[i % colors.length];
+                    doughnutBgColors.push(c.bg.replace('0.2', '0.6')); // Make doughnut slightly more opaque
+                    doughnutBorderColors.push(c.border);
+                }
+            });
+
+            // Render Doughnut Chart
+            const dogCtx = document.getElementById('doughnutChart').getContext('2d');
+            if (doughnutChartInstance) doughnutChartInstance.destroy();
+
+            doughnutChartInstance = new Chart(dogCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: doughnutLabels,
+                    datasets: [{
+                        data: doughnutData,
+                        backgroundColor: doughnutBgColors,
+                        borderColor: doughnutBorderColors,
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { position: 'bottom', labels: { color: '#94a3b8', boxWidth: 12 } },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return ` $${context.raw.toFixed(4)}`;
+                                }
+                            }
+                        }
+                    },
+                    cutout: '70%'
                 }
             });
         }
 
+        function updateTable() {
+            const tableBody = document.getElementById('table-body');
+            const thMapped = document.getElementById('th-mapped');
+            const tableData = [...currentData[currentView].table]; // Clone for sorting
+            
+            // Adjust header
+            if (currentView === 'claude') {
+                document.getElementById('table-title').innerText = 'Claude Aliases Breakdown';
+                thMapped.style.display = 'table-cell';
+            } else {
+                document.getElementById('table-title').innerText = 'OpenAI Backend Breakdown';
+                thMapped.style.display = 'none';
+            }
+
+            // Sort data
+            tableData.sort((a, b) => {
+                let valA = a[currentSort.column];
+                let valB = b[currentSort.column];
+                if (typeof valA === 'string') valA = valA.toLowerCase();
+                if (typeof valB === 'string') valB = valB.toLowerCase();
+                
+                if (valA < valB) return currentSort.desc ? 1 : -1;
+                if (valA > valB) return currentSort.desc ? -1 : 1;
+                return 0;
+            });
+
+            tableBody.innerHTML = '';
+            tableData.forEach(row => {
+                const tr = document.createElement('tr');
+                let html = `<td><span class="model-badge">${row.model}</span></td>`;
+                if (currentView === 'claude') {
+                    html += `<td><span style="color: var(--text-secondary); font-size: 0.75rem;">${row.resolvedModel}</span></td>`;
+                }
+                html += `
+                    <td style="text-align: right; color: var(--text-primary);">${row.requests.toLocaleString()}</td>
+                    <td style="text-align: right;">${row.input.toLocaleString()}</td>
+                    <td style="text-align: right;">${row.output.toLocaleString()}</td>
+                    <td style="text-align: right; color: var(--accent-primary); font-weight: 600;">$${row.cost.toFixed(4)}</td>
+                `;
+                tr.innerHTML = html;
+                tableBody.appendChild(tr);
+            });
+            
+            // Update sort indicators on headers
+            document.querySelectorAll('th[data-sort]').forEach(th => {
+                const col = th.dataset.sort;
+                let text = th.innerText.replace(' ↓', '').replace(' ↑', '');
+                if (col === currentSort.column) {
+                    text += currentSort.desc ? ' ↓' : ' ↑';
+                }
+                th.innerText = text;
+            });
+        }
+
+        // Event Listeners
         document.getElementById('time-controls').addEventListener('click', (e) => {
             if (e.target.classList.contains('time-btn')) {
                 document.querySelectorAll('#time-controls .time-btn').forEach(btn => btn.classList.remove('active'));
@@ -627,16 +912,39 @@
             }
         });
 
-        document.getElementById('chart-view-controls').addEventListener('click', (e) => {
+        document.getElementById('view-controls').addEventListener('click', (e) => {
             if (e.target.classList.contains('time-btn')) {
-                document.querySelectorAll('#chart-view-controls .time-btn').forEach(btn => btn.classList.remove('active'));
+                document.querySelectorAll('#view-controls .time-btn').forEach(btn => btn.classList.remove('active'));
                 e.target.classList.add('active');
                 currentView = e.target.dataset.view;
-                renderChart();
+                updateUI();
             }
         });
 
-        fetchStats('day');
+        document.getElementById('metric-tabs').addEventListener('click', (e) => {
+            if (e.target.classList.contains('chart-tab')) {
+                document.querySelectorAll('.chart-tab').forEach(btn => btn.classList.remove('active'));
+                e.target.classList.add('active');
+                currentMetric = e.target.dataset.metric;
+                updateCharts();
+            }
+        });
+
+        document.querySelectorAll('th[data-sort]').forEach(th => {
+            th.addEventListener('click', (e) => {
+                const col = e.target.dataset.sort;
+                if (currentSort.column === col) {
+                    currentSort.desc = !currentSort.desc;
+                } else {
+                    currentSort.column = col;
+                    currentSort.desc = true;
+                }
+                updateTable();
+            });
+        });
+
+        // Initialize
+        fetchStats('hour');
     </script>
 </body>
 </html>

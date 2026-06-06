@@ -83,11 +83,12 @@ def get_usage_stats(timeframe: str = "day") -> Dict[str, Any]:
 
         query = f'''
             SELECT 
-                strftime(?, timestamp) as period,
+                strftime(?, timestamp, 'localtime') as period,
                 model,
                 SUM(input_tokens + output_tokens) as total_tokens,
                 SUM(input_tokens) as in_tokens,
-                SUM(output_tokens) as out_tokens
+                SUM(output_tokens) as out_tokens,
+                COUNT(id) as request_count
             FROM token_usage
             WHERE timestamp >= datetime('now', ?)
             GROUP BY period, model
@@ -109,6 +110,7 @@ def get_usage_stats(timeframe: str = "day") -> Dict[str, Any]:
             total = row['total_tokens']
             in_t = row['in_tokens'] or 0
             out_t = row['out_tokens'] or 0
+            reqs = row['request_count'] or 0
             
             if period not in periods:
                 periods.append(period)
@@ -119,7 +121,8 @@ def get_usage_stats(timeframe: str = "day") -> Dict[str, Any]:
             datasets_map[model][period] = {
                 "total": total,
                 "in_tokens": in_t,
-                "out_tokens": out_t
+                "out_tokens": out_t,
+                "requests": reqs
             }
             
         # Build the final datasets array
@@ -128,18 +131,21 @@ def get_usage_stats(timeframe: str = "day") -> Dict[str, Any]:
             data_total = []
             data_in = []
             data_out = []
+            data_reqs = []
             
             for p in periods:
-                pd = period_data.get(p, {"total": 0, "in_tokens": 0, "out_tokens": 0})
+                pd = period_data.get(p, {"total": 0, "in_tokens": 0, "out_tokens": 0, "requests": 0})
                 data_total.append(pd["total"])
                 data_in.append(pd["in_tokens"])
                 data_out.append(pd["out_tokens"])
+                data_reqs.append(pd["requests"])
             
             datasets.append({
                 "label": model,
                 "data": data_total,
                 "in_tokens": data_in,
                 "out_tokens": data_out,
+                "requests": data_reqs,
                 "borderWidth": 2,
                 "tension": 0.3,
                 "fill": True

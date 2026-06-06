@@ -107,6 +107,7 @@ async def convert_openai_streaming_to_claude(
     tool_block_counter = 0
     current_tool_calls = {}
     final_stop_reason = Constants.STOP_END_TURN
+    usage_data = {"input_tokens": 0, "output_tokens": 0}
 
     try:
         async for line in openai_stream:
@@ -124,8 +125,6 @@ async def convert_openai_streaming_to_claude(
                                 'input_tokens': usage.get('prompt_tokens', 0),
                                 'output_tokens': usage.get('completion_tokens', 0),
                             }
-                            # Log usage to DB
-                            log_usage(original_request.model, usage_data['input_tokens'], usage_data['output_tokens'])
 
                         choices = chunk.get("choices", [])
                         if not choices:
@@ -227,7 +226,9 @@ async def convert_openai_streaming_to_claude(
         if tool_data.get("started") and tool_data.get("claude_index") is not None:
             yield f"event: {Constants.EVENT_CONTENT_BLOCK_STOP}\ndata: {json.dumps({'type': Constants.EVENT_CONTENT_BLOCK_STOP, 'index': tool_data['claude_index']}, ensure_ascii=False)}\n\n"
 
-    usage_data = {"input_tokens": 0, "output_tokens": 0}
+    # Log usage to DB once at the end of the stream
+    log_usage(original_request.model, usage_data['input_tokens'], usage_data['output_tokens'])
+
     yield f"event: {Constants.EVENT_MESSAGE_DELTA}\ndata: {json.dumps({'type': Constants.EVENT_MESSAGE_DELTA, 'delta': {'stop_reason': final_stop_reason, 'stop_sequence': None}, 'usage': usage_data}, ensure_ascii=False)}\n\n"
     yield f"event: {Constants.EVENT_MESSAGE_STOP}\ndata: {json.dumps({'type': Constants.EVENT_MESSAGE_STOP}, ensure_ascii=False)}\n\n"
 
@@ -286,8 +287,6 @@ async def convert_openai_streaming_to_claude_with_cancellation(
                                 'output_tokens': usage.get('completion_tokens', 0),
                                 'cache_read_input_tokens': cache_read_input_tokens
                             }
-                            # Log usage to DB
-                            log_usage(original_request.model, usage_data['input_tokens'], usage_data['output_tokens'])
 
                         choices = chunk.get("choices", [])
                         if not choices:
@@ -372,6 +371,10 @@ async def convert_openai_streaming_to_claude_with_cancellation(
         # Handle cancellation
         if e.status_code == 499:
             logger.info(f"Request {request_id} was cancelled")
+            
+            # Log any usage collected before cancellation
+            log_usage(original_request.model, usage_data['input_tokens'], usage_data['output_tokens'])
+            
             error_event = {
                 "type": "error",
                 "error": {
@@ -402,6 +405,9 @@ async def convert_openai_streaming_to_claude_with_cancellation(
     for tool_data in current_tool_calls.values():
         if tool_data.get("started") and tool_data.get("claude_index") is not None:
             yield f"event: {Constants.EVENT_CONTENT_BLOCK_STOP}\ndata: {json.dumps({'type': Constants.EVENT_CONTENT_BLOCK_STOP, 'index': tool_data['claude_index']}, ensure_ascii=False)}\n\n"
+
+    # Log usage to DB once at the end of the stream
+    log_usage(original_request.model, usage_data['input_tokens'], usage_data['output_tokens'])
 
     yield f"event: {Constants.EVENT_MESSAGE_DELTA}\ndata: {json.dumps({'type': Constants.EVENT_MESSAGE_DELTA, 'delta': {'stop_reason': final_stop_reason, 'stop_sequence': None}, 'usage': usage_data}, ensure_ascii=False)}\n\n"
     yield f"event: {Constants.EVENT_MESSAGE_STOP}\ndata: {json.dumps({'type': Constants.EVENT_MESSAGE_STOP}, ensure_ascii=False)}\n\n"

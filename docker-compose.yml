@@ -10,3 +10,6 @@ services:
       - ./models.json:/app/models.json
       - ./src:/app/src
       - ./start_proxy.py:/app/start_proxy.py
+      - ./data:/app/data
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
